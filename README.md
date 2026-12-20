@@ -131,7 +131,7 @@ It keeps the same bindings where possible, with these changes:
 | `$mod+Return` → `st` | Opens Terminal.app | |
 | `$mod+i` → `dmenu_run` | Removed | Use Spotlight instead. |
 | `$mod+Shift+e` → `i3-nagbar` exit prompt | macOS confirmation dialog, then `i3mac-msg exit` | |
-| `$mod+u` → `i3lock` | `pmset displaysleepnow` | Locks only if "Require password after screen saver begins or display is turned off" is set to **Immediately**. |
+| `$mod+u` → `i3lock` | `osascript` sending ctrl+cmd+q | Uses macOS's own Lock Screen shortcut; the display stays on. |
 | `setxkbmap -option ctrl:nocaps` | `hidutil` remap of Caps Lock to Control | The mapping lasts until reboot, so it is reapplied each time i3mac starts. |
 | `new_window 1pixel` | `default_border pixel 1` | |
 | `bar { i3status }` | Ignored | i3mac shows workspaces in the macOS menu bar. |
@@ -157,7 +157,7 @@ It keeps the same bindings where possible, with these changes:
 | `cmd+Shift+c` | Reload the config |
 | `cmd+Shift+r` | Restart i3mac (reload and rescan windows) |
 | `cmd+Shift+e` | Exit i3mac (asks first) |
-| `cmd+u` | Turn the display off (locks the screen) |
+| `cmd+u` | Lock the screen |
 
 **Known conflicts.** While i3mac runs, it takes over every key it binds, so these macOS
 shortcuts don't work:

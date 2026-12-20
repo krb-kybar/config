@@ -135,6 +135,6 @@ bar {
 # Syntax: remap <from-key> <to-key>, e.g. "remap capslock ctrl" or "remap capslock escape".
 remap capslock f10
 
-# lock the screen (i3: i3lock). Sleeps the display; macOS locks it when
-# "Require password after screen saver begins or display is turned off" is set to Immediately.
-bindsym $mod+u exec pmset displaysleepnow
+# lock the screen (i3: i3lock) without sleeping the display, by sending macOS's
+# own Lock Screen shortcut (ctrl+cmd+q).
+bindsym $mod+u exec osascript -e 'tell application "System Events" to keystroke "q" using {control down, command down}'
