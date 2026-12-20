@@ -69,9 +69,9 @@ bindsym $mod+d split v
 # (i3: $mod+f; moved to $mod+Shift+d so cmd+f still searches)
 bindsym $mod+Shift+d fullscreen toggle
 
-# change container layout (stacked, tabbed, toggle split)
+# change container layout (stacked, toggle split)
+# (i3: $mod+w layout tabbed; removed so cmd+w still closes windows/tabs)
 bindsym $mod+s layout stacking
-bindsym $mod+w layout tabbed
 bindsym $mod+e layout toggle split
 
 # toggle tiling / floating
