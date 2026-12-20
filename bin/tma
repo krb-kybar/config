@@ -1,0 +1,12 @@
+#!/bin/bash
+# tma: list tmux sessions.
+# tma <name>: attach to the session (inside tmux, switch to it).
+if [ $# -eq 0 ]; then
+  exec tmux list-sessions
+fi
+
+if [ -n "$TMUX" ]; then
+  exec tmux switch-client -t "$1"
+else
+  exec tmux attach-session -t "$1"
+fi

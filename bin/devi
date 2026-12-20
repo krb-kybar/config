@@ -1,0 +1,30 @@
+#!/bin/bash
+# devi [name]: start a dev tmux session and attach to it.
+#   window 1: nvim
+#   window 2: three shells (one on top, two side by side below)
+# Without a name, the session gets the lowest free number, starting at 1.
+# If the session already exists, devi attaches to it.
+set -e
+
+if [ -n "$1" ]; then
+  name=${1//[.:]/_}   # tmux turns . and : in session names into _
+else
+  n=1
+  while tmux has-session -t "=$n" 2>/dev/null; do n=$((n + 1)); done
+  name=$n
+fi
+
+if ! tmux has-session -t "=$name" 2>/dev/null; then
+  tmux new-session -d -s "$name"
+  tmux send-keys -t "=$name:" nvim Enter
+  tmux new-window -t "=$name:"
+  tmux split-window -v -t "=$name:"
+  tmux split-window -h -t "=$name:"
+  tmux select-pane -U -t "=$name:"
+fi
+
+if [ -n "$TMUX" ]; then
+  exec tmux switch-client -t "=$name"
+else
+  exec tmux -2 attach-session -d -t "=$name"
+fi

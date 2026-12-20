@@ -131,9 +131,9 @@ bar {
         status_command i3status
 }
 
-# Caps Lock -> Control (i3: setxkbmap -layout us -option ctrl:nocaps).
-# hidutil's mapping lasts until reboot, so it is reapplied on every start.
-exec hidutil property --set '{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x700000039,"HIDKeyboardModifierMappingDst":0x7000000E0}]}'
+# Key remaps (system-wide while i3mac runs, cleared when it exits).
+# Syntax: remap <from-key> <to-key>, e.g. "remap capslock ctrl" or "remap capslock escape".
+remap capslock f10
 
 # lock the screen (i3: i3lock). Sleeps the display; macOS locks it when
 # "Require password after screen saver begins or display is turned off" is set to Immediately.
