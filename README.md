@@ -97,6 +97,7 @@ It keeps the same bindings where possible, with these changes:
 | `cmd+a` | Focus parent container |
 | `cmd+1..0` | Switch to workspace 1..10 |
 | `cmd+Shift+1..0` | Move the window to workspace 1..10 |
+| `option+Shift+1/2/3` | Move the current workspace to monitor 1/2/3 (numbered left to right) |
 | `cmd+Shift+c` | Reload the config |
 | `cmd+Shift+r` | Restart i3mac (reload and rescan windows) |
 | `cmd+Shift+e` | Exit i3mac (asks first) |
