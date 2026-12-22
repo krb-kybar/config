@@ -23,9 +23,6 @@ gaps outer 0
 # i3: new_window 1pixel
 default_border pixel 1
 
-# start a terminal (i3: st)
-bindsym $mod+Return exec osascript -e 'tell application "Terminal" to do script ""' -e 'tell application "Terminal" to activate'
-
 # kill focused window
 bindsym $mod+Shift+q kill
 
@@ -137,6 +134,6 @@ bar {
 # Syntax: remap <from-key> <to-key>, e.g. "remap capslock ctrl" or "remap capslock escape".
 remap capslock f10
 
-# lock the screen (i3: i3lock) without sleeping the display, by sending macOS's
-# own Lock Screen shortcut (ctrl+cmd+q).
-bindsym $mod+u exec osascript -e 'tell application "System Events" to keystroke "q" using {control down, command down}'
+# lock the screen (i3: i3lock) without sleeping the display. Built into staggerd:
+# needs no Accessibility or Automation permission.
+bindsym $mod+u lock
