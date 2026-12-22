@@ -7,7 +7,7 @@ Programs a package needs are installed with Homebrew first; Homebrew itself is i
 if it is missing.
 
     ./install.py                 install everything
-    ./install.py staggerd           install only the named packages
+    ./install.py tmux              install only the named packages
     ./install.py --dry-run       show what would happen
     ./install.py --copy          copy files instead of symlinking
     ./install.py --no-brew       skip Homebrew (no programs are installed)
@@ -23,28 +23,6 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
 HOME = Path.home()
-
-
-def reload_staggerd(dry_run):
-    """Check the new config and reload staggerd if it is running."""
-    staggerd = shutil.which("staggerd") or str(HOME / ".local/bin/staggerd")
-    if not os.path.exists(staggerd):
-        print("  staggerd is not installed; build it with ../staggerd/install.sh")
-        return
-    if dry_run:
-        print("  would check the config and reload staggerd")
-        return
-    check = subprocess.run([staggerd, "--check-config"], capture_output=True, text=True)
-    print("  " + (check.stdout.strip() or check.stderr.strip()).replace("\n", "\n  "))
-    if check.returncode != 0:
-        print("  config has errors; not reloading")
-        return
-    if subprocess.run(["pgrep", "-x", "staggerd"], capture_output=True).returncode == 0:
-        reload = subprocess.run([staggerd, "msg", "reload"], capture_output=True, text=True)
-        if reload.returncode == 0:
-            print("  reloaded running staggerd")
-        else:
-            print("  reload failed: %s" % (reload.stdout + reload.stderr).strip())
 
 
 BREW_PATHS = ["/opt/homebrew/bin/brew", "/usr/local/bin/brew"]
@@ -149,10 +127,6 @@ def tree(src_dir, dest_dir):
 #         brew:  Homebrew formulas the package needs (optional)
 #         post:  post-install hook (optional)
 PACKAGES = {
-    "staggerd": {
-        "files": [("staggerd/config", ".config/staggerd/config")],
-        "post": reload_staggerd,
-    },
     "nvim": {
         "files": [("nvim/init.lua", ".config/nvim/init.lua")]
                  + tree("nvim/lua", ".config/nvim/lua")
