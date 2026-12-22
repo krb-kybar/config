@@ -1,5 +1,5 @@
-# i3mac config, ported from https://github.com/bartushk/.vim/blob/master/i3_config
-# Installed to ~/.config/i3mac/config by ../install.py
+# staggerd config, ported from https://github.com/bartushk/.vim/blob/master/i3_config
+# Installed to ~/.config/staggerd/config by ../install.py
 #
 # Differences from the Linux i3 config:
 #   * $mod is cmd (the key in the same place as alt on a PC keyboard).
@@ -10,10 +10,10 @@
 
 set $mod cmd
 
-# Font for window titles (accepted for i3 compatibility, i3mac ignores it).
+# Font for window titles (accepted for i3 compatibility, staggerd ignores it).
 font pango:monospace 8
 
-# Use Mouse+$mod to drag floating windows (accepted for i3 compatibility, i3mac ignores it).
+# Use Mouse+$mod to drag floating windows (accepted for i3 compatibility, staggerd ignores it).
 floating_modifier $mod
 
 # i3 has no gaps by default
@@ -31,8 +31,10 @@ bindsym $mod+Shift+q kill
 
 # start dmenu (a program launcher)
 # i3: bindsym $mod+i exec dmenu_run
-# dmenu does not exist on macOS. Use Spotlight instead; $mod+space is bound below,
-# so give Spotlight another shortcut in System Settings > Keyboard > Keyboard Shortcuts.
+# staggerd has a built-in dmenu-style launcher. "all" lists applications and the
+# programs on $PATH. Return opens the selection, Shift+Return runs the typed text
+# as a shell command, Escape cancels.
+bindsym $mod+i launcher all
 
 # change focus
 bindsym $mod+h focus left
@@ -78,7 +80,7 @@ bindsym $mod+e layout toggle split
 bindsym $mod+Shift+space floating toggle
 
 # change focus between tiling / floating windows
-# NOTE: this takes cmd+space away from Spotlight while i3mac runs.
+# NOTE: this takes cmd+space away from Spotlight while staggerd runs.
 bindsym $mod+space focus mode_toggle
 
 # focus the parent container
@@ -118,20 +120,20 @@ bindsym option+Shift+3 move workspace to output 3
 
 # reload the configuration file
 bindsym $mod+Shift+c reload
-# restart i3mac inplace (reload and rescan windows)
+# restart staggerd inplace (reload and rescan windows)
 bindsym $mod+Shift+r restart
-# exit i3mac, after a confirmation dialog (i3: i3-nagbar)
-bindsym $mod+Shift+e exec osascript -e 'display dialog "You pressed the exit shortcut. Do you really want to exit i3mac?" buttons {"Cancel", "Yes, exit i3mac"} default button "Cancel" with icon caution' && "$HOME/.local/bin/i3mac-msg" exit
+# exit staggerd, after a confirmation dialog (i3: i3-nagbar)
+bindsym $mod+Shift+e exec osascript -e 'display dialog "You pressed the exit shortcut. Do you really want to exit staggerd?" buttons {"Cancel", "Yes, exit staggerd"} default button "Cancel" with icon caution' && "$HOME/.local/bin/staggerd-msg" exit
 
 # resize mode ($mod+r in i3) removed so cmd+r keeps its normal meaning.
 # Resize by dragging the edge between two windows instead.
 
-# i3bar: i3mac shows workspaces in the macOS menu bar instead, so this block is ignored.
+# i3bar: staggerd shows workspaces in the macOS menu bar instead, so this block is ignored.
 bar {
         status_command i3status
 }
 
-# Key remaps (system-wide while i3mac runs, cleared when it exits).
+# Key remaps (system-wide while staggerd runs, cleared when it exits).
 # Syntax: remap <from-key> <to-key>, e.g. "remap capslock ctrl" or "remap capslock escape".
 remap capslock f10
 

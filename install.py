@@ -7,7 +7,7 @@ Programs a package needs are installed with Homebrew first; Homebrew itself is i
 if it is missing.
 
     ./install.py                 install everything
-    ./install.py i3mac           install only the named packages
+    ./install.py staggerd           install only the named packages
     ./install.py --dry-run       show what would happen
     ./install.py --copy          copy files instead of symlinking
     ./install.py --no-brew       skip Homebrew (no programs are installed)
@@ -25,24 +25,24 @@ REPO = Path(__file__).resolve().parent
 HOME = Path.home()
 
 
-def reload_i3mac(dry_run):
-    """Check the new config and reload i3mac if it is running."""
-    i3mac = shutil.which("i3mac") or str(HOME / ".local/bin/i3mac")
-    if not os.path.exists(i3mac):
-        print("  i3mac is not installed; build it with ../i3mac/install.sh")
+def reload_staggerd(dry_run):
+    """Check the new config and reload staggerd if it is running."""
+    staggerd = shutil.which("staggerd") or str(HOME / ".local/bin/staggerd")
+    if not os.path.exists(staggerd):
+        print("  staggerd is not installed; build it with ../staggerd/install.sh")
         return
     if dry_run:
-        print("  would check the config and reload i3mac")
+        print("  would check the config and reload staggerd")
         return
-    check = subprocess.run([i3mac, "--check-config"], capture_output=True, text=True)
+    check = subprocess.run([staggerd, "--check-config"], capture_output=True, text=True)
     print("  " + (check.stdout.strip() or check.stderr.strip()).replace("\n", "\n  "))
     if check.returncode != 0:
         print("  config has errors; not reloading")
         return
-    if subprocess.run(["pgrep", "-x", "i3mac"], capture_output=True).returncode == 0:
-        reload = subprocess.run([i3mac, "msg", "reload"], capture_output=True, text=True)
+    if subprocess.run(["pgrep", "-x", "staggerd"], capture_output=True).returncode == 0:
+        reload = subprocess.run([staggerd, "msg", "reload"], capture_output=True, text=True)
         if reload.returncode == 0:
-            print("  reloaded running i3mac")
+            print("  reloaded running staggerd")
         else:
             print("  reload failed: %s" % (reload.stdout + reload.stderr).strip())
 
@@ -149,9 +149,9 @@ def tree(src_dir, dest_dir):
 #         brew:  Homebrew formulas the package needs (optional)
 #         post:  post-install hook (optional)
 PACKAGES = {
-    "i3mac": {
-        "files": [("i3mac/config", ".config/i3mac/config")],
-        "post": reload_i3mac,
+    "staggerd": {
+        "files": [("staggerd/config", ".config/staggerd/config")],
+        "post": reload_staggerd,
     },
     "nvim": {
         "files": [("nvim/init.lua", ".config/nvim/init.lua")]
