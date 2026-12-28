@@ -27,3 +27,6 @@ if command -v fzf >/dev/null; then
   fi
   source <(fzf --zsh)
 fi
+
+# Kybar's infrastructure commands
+alias kybar='python3 ~/workspace/infrastructure/kybar.py'
