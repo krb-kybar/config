@@ -29,4 +29,4 @@ if command -v fzf >/dev/null; then
 fi
 
 # Kybar's infrastructure commands
-alias kybar='python3 ~/workspace/infrastructure/kybar.py'
+alias kybar='python3 ~/workspace/kybar/infrastructure/kybar.py'
