@@ -15,11 +15,16 @@ else
 fi
 
 if ! tmux has-session -t "=$name" 2>/dev/null; then
-  tmux new-session -d -s "$name"
+  # The first session also starts the tmux server, which keeps the directory it
+  # was started in. If that is later deleted, every new shell fails with getcwd
+  # errors, so run tmux from $HOME and pass the project directory with -c.
+  dir=$PWD
+  cd "$HOME"
+  tmux new-session -d -s "$name" -c "$dir"
   tmux send-keys -t "=$name:" nvim Enter
-  tmux new-window -t "=$name:"
-  tmux split-window -v -t "=$name:"
-  tmux split-window -h -t "=$name:"
+  tmux new-window -t "=$name:" -c "$dir"
+  tmux split-window -v -t "=$name:" -c "$dir"
+  tmux split-window -h -t "=$name:" -c "$dir"
   tmux select-pane -U -t "=$name:"
 fi
 
